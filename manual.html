@@ -152,7 +152,7 @@
 <body>
 
 <h1>ContextMeter</h1>
-<p class="subtitle">USER MANUAL &nbsp;&bull;&nbsp; VERSION 1.3 &nbsp;&bull;&nbsp; MAY 2026</p>
+<p class="subtitle">USER MANUAL &nbsp;&bull;&nbsp; VERSION 1.4 &nbsp;&bull;&nbsp; DECEMBER 2026</p>
 
 <!-- ═══════════════════════════════════════ -->
 <h2>What is ContextMeter?</h2>
@@ -190,10 +190,10 @@
 <!-- ═══════════════════════════════════════ -->
 <h2>Installation</h2>
 <ol>
-  <li>Download <code>ContextMeter.pkg</code> from <a href="https://ghstudios.lemonsqueezy.com">ghstudios.lemonsqueezy.com</a></li>
+  <li>Download <code>ContextMeter.pkg</code> from your Polar purchase page (open the confirmation email and click <strong>Access purchase</strong>), or from the link on the ContextMeter product page</li>
   <li>Double-click the <code>.pkg</code> file and follow the prompts</li>
   <li>Launch ContextMeter from <code>/Applications/ContextMeter.app</code></li>
-  <li>Enter your license key when prompted &mdash; found in your purchase receipt</li>
+  <li>Enter your license key when prompted (on your Polar purchase page, under &ldquo;ContextMeter license key&rdquo;), or press <strong>Start 7-day free trial</strong> to try it first</li>
 </ol>
 <p>ContextMeter is signed and notarized by Apple. macOS opens it without any security prompts.</p>
 
@@ -207,12 +207,13 @@
 
 <!-- ═══════════════════════════════════════ -->
 <h2>First Launch &mdash; License Activation</h2>
-<p>On first launch an activation window appears. Enter your license key (from your purchase receipt) and click <strong>Activate</strong>. The key is stored in your Mac&rsquo;s Keychain &mdash; you only enter it once per machine.</p>
+<p>On first launch an activation window appears. Enter your license key and click <strong>Activate</strong>. Your key is on your purchase page: open the confirmation email from Polar and click <strong>Access purchase</strong> (it is not printed in the email itself). The key is stored in your Mac&rsquo;s Keychain &mdash; you only enter it once per machine. One key works on up to 3 of your Macs.</p>
+<p><strong>Free 7-day trial.</strong> Not ready to buy? Press <strong>Start 7-day free trial</strong> in the activation window. No account and no payment is needed. When the 7 days are over the activation window returns and you need a license key to continue. The trial can be used once per Mac.</p>
 
 <h3>Transferring to a new machine</h3>
 <ol>
-  <li>Open <strong>Settings &rarr; License &rarr; Deactivate on this Mac</strong></li>
-  <li>Install ContextMeter on the new machine and activate with the same key</li>
+  <li>Open <strong>Settings &rarr; License &rarr; Deactivate This Machine</strong></li>
+  <li>Install ContextMeter on the new machine and activate with the same key (you can also free a Mac from your Polar purchase page)</li>
 </ol>
 
 <!-- ═══════════════════════════════════════ -->
@@ -350,7 +351,9 @@
 <p>If you haven&rsquo;t used Claude Code in the last 5 hours, the 5-hour count shows 0 &mdash; even if you&rsquo;ve had a busy day. The 7-day count shows your full week&rsquo;s cumulative usage, which will be much higher. Seeing &ldquo;0 tool calls&rdquo; in the 5-hour window alongside 1,000+ in the 7-day window is completely normal.</p>
 
 <h3>&ldquo;Activity only &middot; Pro/Max for %&rdquo;</h3>
-<p>The percentage-based rate limit display requires Anthropic to expose your plan&rsquo;s cap size &mdash; they only do this for Pro and Max subscribers. On a free account, ContextMeter shows raw tool call counts instead.</p>
+<p>Rate limit percentages and reset times are only available when you use Claude Code from the <strong>terminal CLI</strong> (<code>claude</code> command). This is a technical limitation: Claude Code only sends rate limit data through the terminal&rsquo;s status line hook &mdash; it does not send that data when running through the Claude Desktop app Code tab or the VS Code extension.</p>
+<p>If you use the Desktop Code tab or VS Code, ContextMeter shows tool call counts for the 5-hour and 7-day windows instead &mdash; still useful for tracking activity, but without percentages or reset times. This applies regardless of your plan (Free, Pro, or Max).</p>
+<p>For full rate limit percentages and reset times: use Claude Code in your terminal and have a Pro or Max subscription.</p>
 
 <!-- ═══════════════════════════════════════ -->
 <h2>Recent Sessions</h2>
@@ -390,7 +393,7 @@
 <p>Optional. If you add an Anthropic API key, ContextMeter can validate it and show available models. Not required for any core functionality.</p>
 
 <h3>License tab</h3>
-<p>Shows your license status, masked key, machine name, and activation date. Use <strong>Deactivate on this Mac</strong> to release this machine&rsquo;s activation slot.</p>
+<p>Shows your license status, masked key and this Mac&rsquo;s name as it appears on your purchase page, or the days left of your free trial. Use <strong>Deactivate This Machine</strong> to free one of your 3 computers; to keep using ContextMeter on this Mac afterwards, enter the key again (or continue your free trial if it is still running). Licenses bought from the old store (Lemon Squeezy) need a new key: write to support with your order details.</p>
 
 <h3>Uninstall tab</h3>
 <ul>
@@ -405,14 +408,17 @@
 <h2>Privacy</h2>
 <ul>
   <li><strong>No conversation content</strong> &mdash; hooks read only token counts from Claude Code&rsquo;s usage metadata. Your message text and code are never read or stored.</li>
-  <li><strong>Local only</strong> &mdash; no network calls except license validation (at launch) and update checks (daily)</li>
+  <li><strong>Mostly local</strong> &mdash; the usage numbers are read from Claude Code data on your Mac and never uploaded. The only network requests are: (1) when you activate a license, and each time the app opens after that, your license key is sent to Polar, our payment provider, to check the license (and when you first activate, this Mac&rsquo;s name plus four random characters is sent too, so you can recognise it on your purchase page); the reply contains purchase details that ContextMeter ignores and does not keep; (2) a daily check for app updates; (3) only if you add an optional Anthropic API key in Settings, a request to Anthropic for the list of models. As with any web request, those servers can see your IP address. The free trial itself makes no license request.</li>
   <li><strong>Your machine only</strong> &mdash; sessions from other devices are not tracked</li>
   <li><strong>Secure file permissions</strong> &mdash; all data files are <code>chmod 600</code> (readable only by your user account)</li>
-  <li><strong>Offline capable</strong> &mdash; works without internet; a 45-day grace period applies if the license server is unreachable</li>
+  <li><strong>Offline capable</strong> &mdash; works without internet; if the license server cannot be reached, ContextMeter keeps working for 45 days after the last successful check</li>
 </ul>
 
 <!-- ═══════════════════════════════════════ -->
 <h2>Troubleshooting</h2>
+
+<h3>The menu bar icon does not appear</h3>
+<p>A full menu bar, the MacBook notch, or a menu bar manager such as Bartender or Ice can hide the icon. Check <strong>System Settings &rarr; Menu Bar</strong> (&ldquo;Allow in the Menu Bar&rdquo;) and your menu bar manager&rsquo;s settings.</p>
 
 <h3>Menu bar shows but no data after starting a session</h3>
 <p>Go to <strong>Settings &rarr; General &rarr; Hook Status &rarr; Re-install Hooks</strong>. Or verify manually:</p>
@@ -434,7 +440,7 @@
 <ol>
   <li>Settings &rarr; Uninstall &rarr; Remove Hooks</li>
   <li>Settings &rarr; Uninstall &rarr; Delete Usage Data</li>
-  <li>Settings &rarr; License &rarr; Deactivate on this Mac</li>
+  <li>Settings &rarr; License &rarr; Deactivate This Machine</li>
   <li>Trash <code>/Applications/ContextMeter.app</code></li>
 </ol>
 
@@ -456,12 +462,13 @@
   <tr><td>1.0</td><td>April 2026</td><td>Initial release</td></tr>
   <tr><td>1.1</td><td>April 2026</td><td>StopFailure notifications, floating panel error row, data pruning</td></tr>
   <tr><td>1.2</td><td>April 2026</td><td>Remove AX monitor false positives; compatibility documentation</td></tr>
-  <tr><td>1.3</td><td>April 2026</td><td>License gate (Lemon Squeezy), automatic in-app updates (Sparkle)</td></tr>
+  <tr><td>1.3</td><td>April 2026</td><td>License gate, automatic in-app updates (Sparkle)</td></tr>
   <tr><td>1.3.1</td><td>May 2026</td><td>Hard license enforcement; always-latest download URL; bundled user manual</td></tr>
+  <tr><td>1.4.0</td><td>December 2026</td><td>Licenses now sold through Polar (3 computers per key); free 7-day trial; activating sends this Mac&rsquo;s name so you can recognise it on your purchase page; Cmd+V/C/A work in all text fields</td></tr>
 </table>
 
 <hr>
-<p class="footer">&copy; 2026 Glenn Hernandez Studios &nbsp;&bull;&nbsp; <a href="mailto:apps.ghsnyc@gmail.com">apps.ghsnyc@gmail.com</a> &nbsp;&bull;&nbsp; <a href="https://ghstudios.lemonsqueezy.com">ghstudios.lemonsqueezy.com</a></p>
+<p class="footer">&copy; 2026 Glenn Hernandez Studios &nbsp;&bull;&nbsp; <a href="mailto:apps.ghsnyc@gmail.com">apps.ghsnyc@gmail.com</a> &nbsp;&bull;&nbsp; <a href="https://www.glennhernandezstudios.com">glennhernandezstudios.com</a></p>
 
 </body>
 </html>
